@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>고지</title>
+  <link rel="stylesheet" href="common.css">
+</head>
+<body>
+  <!-- 공용 헤더: common.js가 채웁니다 -->
+  <header id="site-header"></header>
+
+  <main>
+    <h1>고지</h1>
+
+    <section>
+      <h2>출처와 라이선스</h2>
+      <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+      <ul>
+        <li>TMDB(<a href="https://www.themoviedb.org" target="_blank" rel="noopener">https://www.themoviedb.org</a>): 영화 정보(제목, 평점, 줄거리, 장르 등)와 포스터. 포스터는 TMDB 이미지 주소(<code>image.tmdb.org</code>)로 불러옵니다. 비상업적 교육용 키를 씁니다.</li>
+        <li>KOBIS 영화진흥위원회 영화관입장권 통합전산망(<a href="https://www.kobis.or.kr" target="_blank" rel="noopener">https://www.kobis.or.kr</a>) 오픈 API: 일별 박스오피스(제공기관 영화진흥위원회).</li>
+        <li>플러스원 페이지와 PR로 받은 동료 페이지가 쓰는 API의 이름, 제공기관, 이용 조건은 각 폴더의 <code>pages/아이디/README.md</code>에 적혀 있습니다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>키 관리 방법</h2>
+      <ul>
+        <li>키는 <code>keys.js</code>에 적어 저장소에 함께 올립니다(공개). 브라우저가 부르는 키는 어떻게 해도 배포 사이트에서 보이기 때문입니다. 플러스원 페이지의 키는 그 폴더의 <code>keys.js</code>에 있습니다.</li>
+        <li>그래서 무료 교육용 키만 씁니다(결제 정보가 연결된 키, 비밀번호, 토큰은 넣지 않음). 학기가 끝나면 키를 재발급합니다.</li>
+        <li>실서비스라면 키를 브라우저에 보내지 않고 서버(백엔드, 서버리스 함수)가 쥐고 대신 호출합니다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>입력값의 행방</h2>
+      <ul>
+        <li>검색어는 TMDB 요청 주소에 담겨 TMDB로 가고, 이 사이트에는 저장되지 않습니다.</li>
+        <li>박스오피스는 어제 날짜만 KOBIS로 보냅니다. 포스터를 찾으려고 KOBIS의 영화명을 TMDB로 보냅니다.</li>
+        <li>플러스원과 동료 페이지에 입력하는 값은 그 페이지가 쓰는 API로 갑니다(각 페이지의 README 참고).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>저장값 지우는 법</h2>
+      <ul>
+        <li>찜한 영화 번호는 이 브라우저의 localStorage(<code>final-liked</code>)에만 있고 서버로 보내지 않습니다.</li>
+        <li>보드의 "찜 모두 지우기" 버튼으로 지우거나, 브라우저의 사이트 데이터 삭제로 지웁니다.</li>
+        <li>동료 페이지가 저장하는 값이 있으면 그 페이지의 README에 적혀 있습니다.</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- 공용 푸터: common.js가 채웁니다 -->
+  <footer id="site-footer"></footer>
+
+  <script src="config.js"></script>
+  <script src="keys.js"></script>
+  <script src="sample.js"></script>
+  <script src="common.js"></script>
+</body>
+</html>

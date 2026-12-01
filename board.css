@@ -1,0 +1,125 @@
+/* board.css : styles for the board (index.html) 
+   Colors use only the variables from common.css. */
+
+/* Toolbar: wraps (flex-wrap) so it does not overflow on narrow screens (360px) */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 12px;
+}
+
+.toolbar p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* Card grid: columns at least 150px, more columns on wider screens (no horizontal scroll at 360px) */
+.board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr));
+  gap: 12px;
+}
+
+/* One card (<article>; clicking it makes board.js go to detail.html?id=movieId) */
+.card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.card:hover {
+  border-color: var(--accent);
+}
+
+/* Poster: fills the box at a 2:3 ratio */
+.poster {
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+/* Fallback cover: first letter of the title for cards without a poster (.no-poster) */
+.card.no-poster .poster-fallback {
+  aspect-ratio: 2 / 3;
+  background: linear-gradient(135deg, var(--accent), var(--badge));
+  color: var(--surface);
+  font-size: 3rem;
+}
+
+/* Rating badge (top right of poster); rating 8+ is highlighted with .hot */
+.badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--badge);
+  color: var(--surface);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.card.hot .badge {
+  background: var(--accent);
+}
+
+/* Title, release year, ♥ button */
+.info {
+  padding: 8px 10px 6px;
+}
+
+.info h3 {
+  margin: 0 0 2px;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.info .year {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* ♥ like button: .liked when liked (red borrows --error from common.css) */
+.like {
+  border: none;
+  background: none;
+  padding: 0;
+  font-size: 1.4rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.like.liked {
+  color: var(--error);
+}
+
+/* Search box and clear-all-likes button */
+.toolbar input[type="search"] {
+  flex: 1 1 180px;
+  min-width: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.toolbar select,
+.toolbar button {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.toolbar button:hover,
+.toolbar select:hover {
+  border-color: var(--accent);
+}

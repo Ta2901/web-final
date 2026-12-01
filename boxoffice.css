@@ -1,0 +1,64 @@
+/* boxoffice.css : styles for the box office page (boxoffice.html) only. */
+
+.bo-note {
+  margin: 0 0 12px;
+  color: var(--muted);
+}
+
+/* Ranking list: rank, cover, text in one row; no horizontal scroll on narrow screens */
+.boxoffice {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.bo-rank {
+  flex: 0 0 2rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Cover box: fallback cover first, replaced by <img class="poster"> after poster matching */
+.bo-poster {
+  flex: 0 0 64px;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.bo-poster .poster-fallback {
+  font-size: 1.5rem;
+}
+
+.bo-info {
+  flex: 1;
+  min-width: 0;          /* let long movie titles wrap */
+}
+
+.bo-info h2 {
+  margin: 0 0 2px;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+.bo-info p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.bo-change {
+  font-weight: 600;
+}

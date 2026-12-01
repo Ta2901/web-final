@@ -1,0 +1,57 @@
+/* detail.css : 상세(detail.html) 전용 모양입니다.
+   지금은 수수한 기본 모양입니다. #1의 상세 페이지 디자인으로 바꿔 쓰세요. */
+
+.back {
+  margin: 16px 0 0;
+}
+
+/* Movie info: stacked on narrow screens; 640px+ poster left, text right */
+#detail {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+#detail .poster,
+#detail .poster-fallback {
+  width: min(240px, 100%);
+  border-radius: 10px;
+}
+
+/* Fallback cover: same colors as board cards (variables from common.css) */
+#detail .poster-fallback {
+  background: linear-gradient(135deg, var(--accent), var(--badge));
+  color: var(--surface);
+  font-size: 4rem;
+}
+
+#detail h1 {
+  margin-top: 0;
+}
+
+/* Release date and rating line */
+#detail .meta {
+  color: var(--muted);
+}
+
+@media (min-width: 640px) {
+  #detail {
+    grid-template-columns: 240px 1fr;
+    align-items: start;
+  }
+}
+
+/* Tagline, genres, runtime */
+#detail .tagline {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+#detail .facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 4px 0 12px;
+  font-weight: 600;
+}

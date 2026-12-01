@@ -1,0 +1,112 @@
+/* style.css : styles for this plus-one page only 
+(loaded after ../../common.css and overrides it).
+   Shared files (common.css) and other folders are not modified. */
+
+.intro {
+  color: var(--muted);
+}
+
+.toolbar {
+  margin: 16px 0;
+}
+.toolbar input {
+  width: 100%;
+  max-width: 420px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+/* Result box: card grid (min 140px so there is no horizontal scroll at 360px) */
+.result {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 16px;
+}
+
+.omdb-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+}
+.omdb-card:hover {
+  border-color: var(--accent);
+}
+.omdb-card .info {
+  padding: 8px 10px;
+}
+.omdb-card h3 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+.omdb-card .year {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.poster,
+.poster-fallback {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+.poster-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--line);
+  color: var(--muted);
+  font-size: 2.5rem;
+}
+
+/* Detail box: only has content after a card is clicked */
+.detail:empty {
+  display: none;
+}
+.detail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.detail .poster,
+.detail .poster-fallback {
+  width: 160px;
+  border-radius: 8px;
+}
+.detail .info {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+.detail h2 {
+  margin-top: 0;
+}
+.detail .meta,
+.detail .awards {
+  color: var(--muted);
+}
+.ratings {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ratings li {
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.ratings strong {
+  color: var(--accent);
+}
