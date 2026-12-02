@@ -1,41 +1,89 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>해외 평점 찾기</title>
-  <link rel="stylesheet" href="../../common.css">
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood Movie Finder</title>
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="../common.css">
+
+    <!-- Page CSS -->
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <!-- Shared header: filled by common.js (on a receiver's site, shows their site name and menu) -->
+
+  <!-- Shared Header -->
   <header id="site-header"></header>
 
-  <main>
-    <h1>해외 평점 찾기</h1>
-    <p class="intro">영어 영화 제목으로 검색하면 IMDb, 로튼 토마토, 메타크리틱 평점과 수상 내역을 보여 줍니다.</p>
+  <main class="container">
 
-    <!-- Input: pressing Enter makes app.js call OMDb search -->
-    <div class="toolbar">
-      <input id="q" type="search" placeholder="영어 제목 입력 후 Enter (예: Inception)" aria-label="영어 영화 제목 검색">
-    </div>
+      <h1>What's Your Mood Today?</h1>
+      <p>Choose your mood. We'll find the perfect movie for you.</p>
 
-    <!-- Detail box: clicking a result card makes app.js fill in that movie's ratings and awards -->
-    <section id="detail" class="detail"></section>
+        <div class="mood-list">
 
-    <!-- Result box: app.js inserts search results (setState puts status messages right above it) -->
-    <section id="result" class="result"></section>
-  </main>
+            <div class="mood" data-mood="happy">
+                <span class="emoji">😊</span>
+                <h3>Happy</h3>
+                <p>Comedy · Feel-good</p>
+            </div>
 
-  <!-- Shared footer: common.js adds the TMDB notice; the source line below stays -->
-  <footer id="site-footer">
-    <p>자료 출처: OMDb API(<a href="https://www.omdbapi.com" target="_blank" rel="noopener">omdbapi.com</a>, CC BY-NC 4.0)</p>
-  </footer>
+            <div class="mood" data-mood="sad">
+                <span class="emoji">🥲</span>
+                <h3>Emotional</h3>
+                <p>Drama · Romance</p>
+            </div>
 
-  <!-- Shared files are loaded from the root via ../../ (not copied here). Keys come from this folder's keys.js -->
-  <script src="../../config.js"></script>
-  <script src="keys.js"></script>
-  <script src="../../common.js"></script>
-  <script src="app.js"></script>
+            <div class="mood" data-mood="thrilled">
+                <span class="emoji">😈</span>
+                <h3>Thrilled</h3>
+                <p>Thriller · Mystery</p>
+            </div>
+
+            <div class="mood" data-mood="relaxed">
+                <span class="emoji">😌</span>
+                <h3>Relaxed</h3>
+                <p>Healing · Slice of Life</p>
+            </div>
+
+            <div class="mood" data-mood="adventure">
+                <span class="emoji">🚀</span>
+                <h3>Adventurous</h3>
+                <p>Adventure · Fantasy</p>
+            </div>
+
+            <div class="mood" data-mood="romantic">
+                <span class="emoji">💕</span>
+                <h3>Romantic</h3>
+                <p>Romance · Comedy</p>
+            </div>
+
+        </div>
+
+        <button id="find-button" class="find-button">
+            Find My Movies
+        </button>
+
+        <section id="results">
+            <h2 id="result-title">Movies for your mood</h2>
+            <div class="movie-list" id="movie-list"></div>
+        </section>
+
+    </main>
+
+    <!-- Shared Footer -->
+    <footer id="site-footer"></footer>
+
+    <!-- Shared JavaScript -->
+    <script src="../config.js"></script>
+    <script src="../keys.js"></script>
+    <script src="../sample.js"></script>
+    <script src="../common.js"></script>
+
+    <!-- Page JavaScript -->
+    <script src="app.js"></script>
+
 </body>
 </html>

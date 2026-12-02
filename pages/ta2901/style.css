@@ -1,112 +1,141 @@
-/* style.css : styles for this plus-one page only 
-(loaded after ../../common.css and overrides it).
-   Shared files (common.css) and other folders are not modified. */
 
-.intro {
-  color: var(--muted);
+* {
+  box-sizing: border-box;
 }
 
-.toolbar {
-  margin: 16px 0;
-}
-.toolbar input {
-  width: 100%;
-  max-width: 420px;
-  padding: 10px 12px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  font-size: 1rem;
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f7f5f0;
+  color: #292929;
 }
 
-/* Result box: card grid (min 140px so there is no horizontal scroll at 360px) */
-.result {
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+}
+
+.mood-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
 }
 
-.omdb-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  overflow: hidden;
+.mood {
+  padding: 25px 15px;
+  background: white;
+  border: 2px solid transparent;
+  border-radius: 15px;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.mood:hover {
+  border-color: #a99b82;
+  transform: translateY(-3px);
+}
+
+.mood.selected {
+  border-color: #8d795c;
+  background: #eee8dc;
+}
+
+.emoji {
+  font-size: 35px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.mood h3 {
+  margin: 5px;
+}
+
+.mood p {
+  color: #888;
+  font-size: 13px;
+  margin-bottom: 0;
+}
+
+.find-button {
+  display: block;
+  margin: 30px auto 50px;
+  padding: 14px 40px;
+  border: none;
+  border-radius: 30px;
+  background: #292929;
+  color: white;
+  font-size: 16px;
   cursor: pointer;
 }
-.omdb-card:hover {
-  border-color: var(--accent);
-}
-.omdb-card .info {
-  padding: 8px 10px;
-}
-.omdb-card h3 {
-  margin: 0;
-  font-size: 0.95rem;
-}
-.omdb-card .year {
-  margin: 4px 0 0;
-  color: var(--muted);
-  font-size: 0.85rem;
+
+.find-button:hover {
+  background: #625644;
 }
 
-.poster,
-.poster-fallback {
-  display: block;
+#results {
+  display: none;
+  margin-bottom: 60px;
+}
+
+#results h2 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.movie-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.movie-card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.movie-card img {
   width: 100%;
-  aspect-ratio: 2 / 3;
+  height: 330px;
   object-fit: cover;
 }
-.poster-fallback {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--line);
-  color: var(--muted);
-  font-size: 2.5rem;
+
+.movie-info {
+  padding: 15px;
 }
 
-/* Detail box: only has content after a card is clicked */
-.detail:empty {
-  display: none;
+.movie-info h3 {
+  margin-top: 10px;
 }
-.detail {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-bottom: 24px;
-  padding: 16px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 10px;
+
+.movie-info p {
+  color: #777;
+  font-size: 14px;
+  line-height: 1.5;
 }
-.detail .poster,
-.detail .poster-fallback {
-  width: 160px;
-  border-radius: 8px;
+
+.tag {
+  display: inline-block;
+  background: #eee8dc;
+  padding: 5px 10px;
+  border-radius: 15px;
+  font-size: 12px;
 }
-.detail .info {
-  flex: 1 1 220px;
-  min-width: 0;
-}
-.detail h2 {
-  margin-top: 0;
-}
-.detail .meta,
-.detail .awards {
-  color: var(--muted);
-}
-.ratings {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.ratings li {
-  padding: 6px 10px;
-  border-radius: 8px;
-  background: var(--bg);
-  border: 1px solid var(--line);
-}
-.ratings strong {
-  color: var(--accent);
+
+@media (max-width: 650px) {
+  .mood-list,
+  .movie-list {
+      grid-template-columns: repeat(2, 1fr);
+  }
+
+  header h1 {
+      font-size: 28px;
+  }
+
+  .movie-card img {
+      height: 240px;
+  }
 }
