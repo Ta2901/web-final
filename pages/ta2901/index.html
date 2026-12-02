@@ -6,7 +6,7 @@
     <title>Mood Movie Finder</title>
 
     <!-- Shared CSS -->
-    <link rel="stylesheet" href="../common.css">
+    <link rel="stylesheet" href="../../common.css">
 
     <!-- Page CSS -->
     <link rel="stylesheet" href="style.css">
@@ -22,65 +22,75 @@
       <h1>What's Your Mood Today?</h1>
       <p>Choose your mood. We'll find the perfect movie for you.</p>
 
+        <form id="mood-search" class="mood-search" role="search">
+            <div class="mood-search-row">
+                <input id="mood-q" type="search" aria-label="Search movies by mood (any language)" placeholder="e.g. 무서운 영화, phim tình yêu buồn, space adventure" autocomplete="off">
+                <button type="submit">Search</button>
+            </div>
+        </form>
+
         <div class="mood-list">
 
-            <div class="mood" data-mood="happy">
+            <button type="button" class="mood" data-mood="happy" aria-pressed="false">
                 <span class="emoji">😊</span>
-                <h3>Happy</h3>
-                <p>Comedy · Feel-good</p>
-            </div>
+                <strong class="mood-name">Happy</strong>
+                <span class="mood-desc">Comedy · Feel-good</span>
+            </button>
 
-            <div class="mood" data-mood="sad">
+            <button type="button" class="mood" data-mood="sad" aria-pressed="false">
                 <span class="emoji">🥲</span>
-                <h3>Emotional</h3>
-                <p>Drama · Romance</p>
-            </div>
+                <strong class="mood-name">Emotional</strong>
+                <span class="mood-desc">Drama · Romance</span>
+            </button>
 
-            <div class="mood" data-mood="thrilled">
+            <button type="button" class="mood" data-mood="thrilled" aria-pressed="false">
                 <span class="emoji">😈</span>
-                <h3>Thrilled</h3>
-                <p>Thriller · Mystery</p>
-            </div>
+                <strong class="mood-name">Thrilled</strong>
+                <span class="mood-desc">Thriller · Mystery</span>
+            </button>
 
-            <div class="mood" data-mood="relaxed">
+            <button type="button" class="mood" data-mood="relaxed" aria-pressed="false">
                 <span class="emoji">😌</span>
-                <h3>Relaxed</h3>
-                <p>Healing · Slice of Life</p>
-            </div>
+                <strong class="mood-name">Relaxed</strong>
+                <span class="mood-desc">Healing · Slice of Life</span>
+            </button>
 
-            <div class="mood" data-mood="adventure">
+            <button type="button" class="mood" data-mood="adventure" aria-pressed="false">
                 <span class="emoji">🚀</span>
-                <h3>Adventurous</h3>
-                <p>Adventure · Fantasy</p>
-            </div>
+                <strong class="mood-name">Adventurous</strong>
+                <span class="mood-desc">Adventure · Fantasy</span>
+            </button>
 
-            <div class="mood" data-mood="romantic">
+            <button type="button" class="mood" data-mood="romantic" aria-pressed="false">
                 <span class="emoji">💕</span>
-                <h3>Romantic</h3>
-                <p>Romance · Comedy</p>
-            </div>
+                <strong class="mood-name">Romantic</strong>
+                <span class="mood-desc">Romance · Comedy</span>
+            </button>
 
         </div>
 
-        <button id="find-button" class="find-button">
-            Find My Movies
-        </button>
-
         <section id="results">
-            <h2 id="result-title">Movies for your mood</h2>
+            <h2 id="result-title" hidden>Movies for your mood</h2>
             <div class="movie-list" id="movie-list"></div>
         </section>
+
+        <!-- 출처: MDN <dialog> https://developer.mozilla.org/docs/Web/HTML/Element/dialog (showModal, close, Esc로 닫힘) -->
+        <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="detail-title">
+            <button type="button" id="detail-close" class="detail-close" aria-label="Close">✕</button>
+            <div id="detail-body" class="detail-body"></div>
+        </dialog>
 
     </main>
 
     <!-- Shared Footer -->
-    <footer id="site-footer"></footer>
+    <footer id="site-footer">
+        <p>자료 출처: TMDB(The Movie Database), OMDb API(omdbapi.com, CC BY-NC 4.0), 번역: MyMemory Translation API(mymemory.translated.net) — 평점: IMDb, Rotten Tomatoes, Metacritic</p>
+    </footer>
 
     <!-- Shared JavaScript -->
-    <script src="../config.js"></script>
-    <script src="../keys.js"></script>
-    <script src="../sample.js"></script>
-    <script src="../common.js"></script>
+    <script src="../../config.js"></script>
+    <script src="keys.js"></script>
+    <script src="../../common.js"></script>
 
     <!-- Page JavaScript -->
     <script src="app.js"></script>
